@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colorful Zooming Boxes</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --text: #e5e7eb;
+        }
+
+        [data-theme="light"] {
+            --bg: #f9fafb;
+            --text: #111827;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(80vw 80vh at 50% 0%, #0b1024, var(--bg));
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            transition: background 0.4s, color 0.4s;
+        }
+
+        .wrap {
+            width: min(1100px, 92vw);
+        }
+
+        .title {
+            margin: 0 0 16px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: stretch;
+            justify-content: center;
+        }
+
+        .box {
+            flex: 1 1 calc(25% - 16px);
+            min-width: 220px;
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            aspect-ratio: 1 / 1;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* Colorful gradients for each box */
+        .box:nth-child(1) {
+            background: linear-gradient(135deg, #f43f5e, #fb7185);
+        }
+
+        .box:nth-child(2) {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+        }
+
+        .box:nth-child(3) {
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+        }
+
+        .box:nth-child(4) {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        .box:nth-child(5) {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+
+        .box:nth-child(6) {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+        }
+
+        .box:nth-child(7) {
+            background: linear-gradient(135deg, #06b6d4, #67e8f9);
+        }
+
+        .box:nth-child(8) {
+            background: linear-gradient(135deg, #84cc16, #bef264);
+        }
+
+        .box:hover {
+            transform: scale(1.2);
+            box-shadow: 0 25px 60px rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 900px) {
+            .box {
+                flex-basis: calc(50% - 16px);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .box {
+                flex-basis: 100%;
+                aspect-ratio: auto;
+            }
+        }
+
+        /* Toggle Button */
+        #theme-toggle {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s, color 0.3s;
+        }
+    </style>
+</head>
+
+<body>-
+    <button id="theme-toggle">Light Mode</button>
+
+    <main class="wrap">
+        <h1 class="title">Flexbox</h1>
+        <section class="grid">
+            <div class="box"><span>Box 1</span></div>
+            <div class="box"><span>Box 2</span></div>
+            <div class="box"><span>Box 3</span></div>
+            <div class="box"><span>Box 4</span></div>
+        </section>
+    </main>
+
+    <h1>Learning Grid</h1>
+    <main class="wrap">
+        <h1 class="title">Flexbox</h1>
+        <section class="grid">
+            <div class="box"><span>Box 1</span></div>
+            <div class="box"><span>Box 2</span></div>
+            <div class="box"><span>Box 3</span></div>
+            <div class="box"><span>Box 4</span></div>
+            <div class="box"><span>Box 5</span></div>
+            <div class="box"><span>Box 6</span></div>
+            <div class="box"><span>Box 7</span></div>
+            <div class="box"><span>Box 8</span></div>
+        </section>
+    </main>
+
+    <script>
+        const button = document.getElementById("theme-toggle");
+        const body = document.body;
+
+        button.addEventListener("click", () => {
+            if (body.dataset.theme === "light") {
+                body.dataset.theme = "";
+                button.textContent = "Light Mode";
+            } else {
+                body.dataset.theme = "light";
+                button.textContent = "Dark Mode";
+            }
+        });
+    </script>
+</body>
+
+</html>
